@@ -1,6 +1,7 @@
 package service;
 
 import dao.BukuDao;
+import dao.KategoriDao;
 import dao.LogDao;
 import exception.ValidasiException;
 import java.sql.SQLException;
@@ -13,6 +14,7 @@ import util.Konstanta;
 public class BukuService {
 
     private final BukuDao dao = new BukuDao();
+    private final KategoriDao kategoriDao = new KategoriDao();
     private final LogDao logDao = new LogDao();
 
     public List<Buku> getAll() throws SQLException {
@@ -64,7 +66,7 @@ public class BukuService {
         AuthService.log(logDao, Konstanta.LOG_HAPUS, "Buku: " + (b == null ? id : b.getKodeBuku() + " " + b.getJudul()));
     }
 
-    private void validasi(Buku b) throws ValidasiException {
+    private void validasi(Buku b) throws ValidasiException, SQLException {
         if (FormatUtil.kosong(b.getKodeBuku()) || FormatUtil.kosong(b.getJudul())
                 || FormatUtil.kosong(b.getPengarang())) {
             throw new ValidasiException("Kode, judul, dan pengarang wajib diisi.");
@@ -78,6 +80,9 @@ public class BukuService {
         }
         if (b.getIdKategori() <= 0) {
             throw new ValidasiException("Kategori wajib dipilih.");
+        }
+        if (kategoriDao.findById(b.getIdKategori()) == null) {
+            throw new ValidasiException("Kategori yang dipilih sudah tidak ada. Muat ulang data kategori.");
         }
         int tahunIni = Year.now().getValue();
         if (b.getTahunTerbit() < Konstanta.TAHUN_TERBIT_MIN || b.getTahunTerbit() > tahunIni) {

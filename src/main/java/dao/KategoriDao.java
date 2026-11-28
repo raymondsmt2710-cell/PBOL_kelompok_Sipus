@@ -45,7 +45,7 @@ public class KategoriDao implements CrudDao<KategoriBuku> {
     }
 
     public boolean isNamaDipakai(String nama, int kecualiId) throws SQLException {
-        String sql = "SELECT 1 FROM kategori_buku WHERE nama_kategori = ? AND id <> ?";
+        String sql = "SELECT 1 FROM kategori_buku WHERE nama_kategori ILIKE ? AND id <> ?";
         try (Connection c = DatabaseConnection.getConnection();
                 PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, nama);
