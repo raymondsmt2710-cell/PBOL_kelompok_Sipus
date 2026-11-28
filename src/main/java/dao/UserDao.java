@@ -92,7 +92,6 @@ public class UserDao implements CrudDao<User> {
         }
     }
 
-    /** Password hanya diubah bila passwordHash tidak null. */
     @Override
     public void update(User u) throws SQLException {
         boolean gantiPassword = u.getPasswordHash() != null;

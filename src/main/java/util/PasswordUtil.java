@@ -8,11 +8,6 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * Hash password dengan PBKDF2WithHmacSHA256 + salt acak.
- * Format yang disimpan di kolom users.password_hash:
- *   iterasi:saltBase64:hashBase64
- */
 public final class PasswordUtil {
 
     private static final String ALGORITMA = "PBKDF2WithHmacSHA256";
@@ -45,7 +40,6 @@ public final class PasswordUtil {
             byte[] salt = Base64.getDecoder().decode(bagian[1]);
             byte[] hashAsli = Base64.getDecoder().decode(bagian[2]);
             byte[] hashUji = pbkdf2(password.toCharArray(), salt, iterasi);
-            // perbandingan waktu-konstan untuk mencegah timing attack
             return MessageDigest.isEqual(hashAsli, hashUji);
         } catch (IllegalArgumentException e) {
             return false;
@@ -63,7 +57,6 @@ public final class PasswordUtil {
         }
     }
 
-    /** Dipakai sekali untuk membuat hash di seed.sql: java -cp out util.PasswordUtil admin123 */
     public static void main(String[] args) {
         for (String p : args) {
             System.out.println(p + " -> " + hash(p));

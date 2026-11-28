@@ -3,11 +3,6 @@ package model;
 import java.util.List;
 import util.Konstanta;
 
-/**
- * Superclass untuk Admin dan Petugas (Materi 05 inheritance).
- * getMenuDiizinkan() adalah titik demo polymorphism (Materi 06):
- * pemanggilan yang sama menghasilkan menu berbeda tergantung objeknya.
- */
 public abstract class User {
 
     private int id;
@@ -30,7 +25,6 @@ public abstract class User {
 
     public abstract List<String> getMenuDiizinkan();
 
-    /** Aturan 8: hanya Admin yang boleh mengelola user & menghapus data master. */
     public boolean bisaKelolaMaster() {
         return false;
     }
@@ -39,7 +33,6 @@ public abstract class User {
         return getMenuDiizinkan().contains(menu);
     }
 
-    /** Factory: membuat objek turunan yang tepat dari nilai kolom role. */
     public static User buat(String role, int id, String username, String hash, String nama) {
         if (Konstanta.ROLE_ADMIN.equalsIgnoreCase(role)) {
             return new Admin(id, username, hash, nama);

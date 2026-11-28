@@ -7,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 
-/** Ekspor ke CSV (pemisah ';' agar langsung rapi dibuka Excel berlokal Indonesia). */
 public class CsvExporter implements LaporanExporter {
 
     private static final char PEMISAH = ';';
@@ -16,7 +15,7 @@ public class CsvExporter implements LaporanExporter {
     public void ekspor(String judul, String keterangan, String[] header, List<String[]> rows, File tujuan)
             throws IOException {
         try (BufferedWriter w = Files.newBufferedWriter(tujuan.toPath(), StandardCharsets.UTF_8)) {
-            w.write('﻿'); // BOM supaya Excel membaca UTF-8 dengan benar
+            w.write('﻿');
             w.write(baris(header));
             for (String[] r : rows) {
                 w.write(baris(r));
@@ -24,7 +23,6 @@ public class CsvExporter implements LaporanExporter {
         }
     }
 
-    /** StringBuilder untuk menyusun satu baris CSV (Materi 03). */
     private String baris(String[] kolom) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < kolom.length; i++) {

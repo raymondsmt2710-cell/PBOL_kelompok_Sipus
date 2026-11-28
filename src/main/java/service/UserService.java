@@ -10,7 +10,6 @@ import util.FormatUtil;
 import util.Konstanta;
 import util.PasswordUtil;
 
-/** Seluruh operasi di sini khusus Admin (aturan 8). */
 public class UserService {
 
     private final UserDao dao = new UserDao();
@@ -21,9 +20,6 @@ public class UserService {
         return dao.cari(keyword == null ? "" : keyword.trim());
     }
 
-    /**
-     * @param passwordBaru boleh kosong saat ubah data (password lama dipertahankan).
-     */
     public void simpan(int id, String username, String nama, String role, String passwordBaru)
             throws ValidasiException, SQLException {
         User admin = AuthService.wajibAdmin();

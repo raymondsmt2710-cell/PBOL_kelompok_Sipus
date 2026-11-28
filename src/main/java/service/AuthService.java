@@ -9,7 +9,6 @@ import util.FormatUtil;
 import util.Konstanta;
 import util.PasswordUtil;
 
-/** Login, logout, dan sesi user yang sedang aktif. */
 public class AuthService {
 
     private static User currentUser;
@@ -22,7 +21,6 @@ public class AuthService {
             throw new ValidasiException("Username dan password wajib diisi.");
         }
         User user = userDao.findByUsername(username.trim());
-        // Pesan dibuat sama agar tidak membocorkan username mana yang terdaftar
         if (user == null || !PasswordUtil.verifikasi(password, user.getPasswordHash())) {
             throw new ValidasiException("Username atau password salah.");
         }
@@ -42,7 +40,6 @@ public class AuthService {
         return currentUser;
     }
 
-    /** Dipanggil service lain sebelum operasi yang butuh login. */
     public static User wajibLogin() throws ValidasiException {
         if (currentUser == null) {
             throw new ValidasiException("Sesi berakhir, silakan login kembali.");
@@ -50,7 +47,6 @@ public class AuthService {
         return currentUser;
     }
 
-    /** Aturan 8: operasi khusus Admin. */
     public static User wajibAdmin() throws ValidasiException {
         User u = wajibLogin();
         if (!u.bisaKelolaMaster()) {
@@ -59,7 +55,6 @@ public class AuthService {
         return u;
     }
 
-    /** Helper untuk mencatat log atas nama user yang sedang login. */
     static void log(LogDao dao, String aksi, String ket) {
         dao.catat(currentUser == null ? null : currentUser.getId(), aksi, ket);
     }

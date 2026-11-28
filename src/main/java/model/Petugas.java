@@ -20,7 +20,6 @@ public class Petugas extends User {
 
     @Override
     public List<String> getMenuDiizinkan() {
-        // Petugas: Master Buku hanya lihat, tanpa Kategori/User/Laporan/Log
         return List.of(
                 Konstanta.MENU_DASHBOARD,
                 Konstanta.MENU_BUKU,

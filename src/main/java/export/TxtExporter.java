@@ -10,7 +10,6 @@ import java.util.List;
 import util.FormatUtil;
 import util.Konstanta;
 
-/** Ekspor ke teks berkolom rata (siap cetak). */
 public class TxtExporter implements LaporanExporter {
 
     @Override

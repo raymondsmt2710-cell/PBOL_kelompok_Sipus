@@ -14,14 +14,7 @@ import java.util.Map;
 import util.FormatUtil;
 import util.Konstanta;
 
-/**
- * Query baca-saja untuk Dashboard dan Laporan (JOIN antartabel, Materi 07).
- * Setiap baris laporan dikembalikan sebagai String[] agar langsung bisa
- * ditampilkan di JTable dan diekspor.
- */
 public class LaporanDao {
-
-    // ======================= DASHBOARD =======================
 
     public Map<String, Long> ringkasanDashboard() throws SQLException {
         Map<String, Long> m = new LinkedHashMap<>();
@@ -37,7 +30,6 @@ public class LaporanDao {
         return m;
     }
 
-    /** Top-N buku terpopuler sepanjang waktu untuk grafik dashboard. */
     public Map<String, Integer> bukuTerpopuler(int batas) throws SQLException {
         String sql = "SELECT b.judul, COUNT(*) AS jml FROM detail_peminjaman d "
                 + "JOIN buku b ON b.id = d.id_buku GROUP BY b.id, b.judul ORDER BY jml DESC, b.judul LIMIT ?";
@@ -54,10 +46,6 @@ public class LaporanDao {
         return hasil;
     }
 
-    /**
-     * Total denda yang tercatat per tanggal pengembalian selama {@code jumlahHari} terakhir
-     * (termasuk hari ini). Hari tanpa denda tetap muncul dengan nilai 0 agar grafik utuh.
-     */
     public Map<LocalDate, Integer> dendaHarian(int jumlahHari) throws SQLException {
         LocalDate awal = LocalDate.now().minusDays(jumlahHari - 1L);
         Map<LocalDate, Integer> hasil = new LinkedHashMap<>();
@@ -77,8 +65,6 @@ public class LaporanDao {
         }
         return hasil;
     }
-
-    // ======================= LAPORAN =======================
 
     public List<String[]> bukuTerpopuler(LocalDate dari, LocalDate sampai, int idKategori) throws SQLException {
         StringBuilder sql = new StringBuilder(
@@ -117,7 +103,6 @@ public class LaporanDao {
                 "SELECT p.kode_pinjam, p.tgl_pinjam, p.tgl_rencana_kembali, a.no_induk, a.nama, "
                 + "(SELECT COUNT(*) FROM detail_peminjaman d WHERE d.id_peminjaman = p.id) AS jml, "
                 + "p.status, u.nama AS petugas, "
-                // tanggal kembali = pengembalian terakhir, hanya bila semua buku sudah kembali
                 + "(SELECT MAX(pg.tgl_kembali) FROM pengembalian pg WHERE pg.id_peminjaman = p.id "
                 + "AND p.status = 'DIKEMBALIKAN') AS tgl_kembali "
                 + "FROM peminjaman p "
@@ -231,7 +216,6 @@ public class LaporanDao {
         }
     }
 
-    /** Dipakai untuk menampilkan nilai konstanta tarif di header laporan. */
     public static String keteranganTarif() {
         return "Tarif denda " + FormatUtil.rupiah(Konstanta.TARIF_DENDA_PER_HARI) + " per buku per hari";
     }

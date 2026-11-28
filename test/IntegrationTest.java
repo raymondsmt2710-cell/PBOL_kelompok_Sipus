@@ -20,13 +20,6 @@ import service.LaporanService.JenisLaporan;
 import util.FormatUtil;
 import util.PasswordUtil;
 
-/**
- * Uji integrasi aturan bisnis SIPUS terhadap database asli.
- * PERINGATAN: mengubah data. Jalankan ulang schema.sql + seed.sql sebelum & sesudahnya.
- *
- *   javac -cp "lib/*" -d out $(find src test -name "*.java")
- *   java  -cp "out:lib/*" IntegrationTest          (Windows: "out;lib/*")
- */
 public class IntegrationTest {
 
     private static int lulus = 0;
@@ -120,7 +113,7 @@ public class IntegrationTest {
                 () -> bs.simpan(new Buku("BK-001", "X", "Y", "Z", 2020, 1, 1)));
         harusGagal("Tahun terbit masa depan", ValidasiException.class,
                 () -> bs.simpan(new Buku("BK-099", "X", "Y", "Z", 2999, 1, 1)));
-        Buku bk = buku(1); // stok 5, 2 sedang dipinjam
+        Buku bk = buku(1);
         bk.setStokTotal(1);
         harusGagal("Stok total < sedang dipinjam", ValidasiException.class, () -> bs.simpan(bk));
         bk.setStokTotal(7);

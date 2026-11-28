@@ -17,7 +17,6 @@ import util.Konstanta;
 
 public class LaporanService {
 
-    /** Jenis laporan beserta header kolomnya (String[] untuk JTable, Materi 03). */
     public enum JenisLaporan {
         BUKU_TERPOPULER("Buku Terpopuler",
                 new String[]{"No", "Kode", "Judul", "Pengarang", "Kategori", "Jumlah Dipinjam"}),
@@ -57,7 +56,6 @@ public class LaporanService {
         return dao.bukuTerpopuler(batas);
     }
 
-    /** Grafik dashboard: denda tercatat per hari, label tanggal sudah diformat ("27 Nov"). */
     public Map<String, Integer> dendaHarianDashboard() throws SQLException {
         Map<String, Integer> hasil = new LinkedHashMap<>();
         for (Map.Entry<LocalDate, Integer> e : dao.dendaHarian(Konstanta.HARI_GRAFIK_DENDA).entrySet()) {
@@ -67,9 +65,6 @@ public class LaporanService {
         return hasil;
     }
 
-    /**
-     * @param status filter status (peminjaman: DIPINJAM/DIKEMBALIKAN, denda: LUNAS/BELUM_LUNAS), null = semua
-     */
     public List<String[]> tampilkan(JenisLaporan jenis, LocalDate dari, LocalDate sampai,
             int idKategori, String status) throws ValidasiException, SQLException {
         AuthService.wajibAdmin();
@@ -90,7 +85,6 @@ public class LaporanService {
         }
     }
 
-    /** Polymorphism: exporter bisa CsvExporter atau TxtExporter, pemanggilannya sama. */
     public File ekspor(LaporanExporter exporter, JenisLaporan jenis, String keterangan,
             List<String[]> rows, File tujuan) throws ValidasiException, IOException {
         AuthService.wajibAdmin();

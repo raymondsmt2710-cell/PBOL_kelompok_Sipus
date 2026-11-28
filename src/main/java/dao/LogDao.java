@@ -12,7 +12,6 @@ import model.LogAktivitas;
 
 public class LogDao {
 
-    /** Kegagalan menulis log tidak boleh menggagalkan proses utama. */
     public void catat(Integer idUser, String aksi, String keterangan) {
         String sql = "INSERT INTO log_aktivitas (id_user, aksi, keterangan) VALUES (?,?,?)";
         try (Connection c = DatabaseConnection.getConnection();
