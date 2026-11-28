@@ -1,0 +1,35 @@
+# Konfigurasi lokal (berisi password database)
+db.properties
+
+# Hasil build Maven
+target/
+out/
+build/
+bin/
+dist/
+*.class
+sources.txt
+
+# File keluaran aplikasi
+struk/
+laporan-*.csv
+laporan-*.txt
+
+# Dokumen kerja kelompok - tidak di-commit
+/log/
+
+# Arsip
+*.zip
+
+# IDE
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db

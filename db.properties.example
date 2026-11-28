@@ -1,0 +1,12 @@
+# Salin file ini menjadi db.properties lalu sesuaikan isinya.
+# db.properties TIDAK di-commit (sudah ada di .gitignore).
+
+# Driver JDBC PostgreSQL (postgresql-42.x.jar di folder lib/)
+db.driver=org.postgresql.Driver
+
+# Format: jdbc:postgresql://HOST:PORT/NAMA_DATABASE (port bawaan PostgreSQL: 5432)
+db.url=jdbc:postgresql://localhost:5432/sipus
+
+# User dan password yang Anda buat saat instalasi PostgreSQL
+db.user=postgres
+db.password=postgres
