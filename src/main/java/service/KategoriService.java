@@ -38,6 +38,9 @@ public class KategoriService {
             dao.insert(k);
             AuthService.log(logDao, Konstanta.LOG_TAMBAH, "Kategori: " + k.getNamaKategori());
         } else {
+            if (dao.findById(k.getId()) == null) {
+                throw new ValidasiException("Data kategori sudah tidak ada.");
+            }
             dao.update(k);
             AuthService.log(logDao, Konstanta.LOG_UBAH, "Kategori #" + k.getId() + ": " + k.getNamaKategori());
         }
