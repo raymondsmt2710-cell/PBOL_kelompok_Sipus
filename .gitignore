@@ -21,3 +21,5 @@ nbproject/private/
 .DS_Store
 Thumbs.db
 /docs1
+/reset-db.bat
+/jalankan-tes.bat
