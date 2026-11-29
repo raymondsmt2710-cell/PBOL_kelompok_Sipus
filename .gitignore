@@ -23,3 +23,11 @@ Thumbs.db
 /docs1
 /reset-db.bat
 /jalankan-tes.bat
+
+# Bahan pribadi di luar tugas (materi kuliah, salinan arsip)
+/materi/
+/Plan_SIPUS.pdf
+/Plan.md
+/PBOL_SIPUS_PostgreSQL (1)/
+/docs/superpowers/
+

@@ -22,7 +22,7 @@ import model.DetailPeminjaman;
 import model.Peminjaman;
 import model.Pengembalian;
 import service.PengembalianService;
-import util.FormatUtil;~
+import util.FormatUtil;
 import view.Refreshable;
 
 public class PengembalianPanel extends JPanel implements Refreshable {
