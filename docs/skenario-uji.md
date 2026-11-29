@@ -103,4 +103,4 @@ Disusun oleh QA (Anggota 6). Jalankan ulang `schema.sql` + `seed.sql` sebelum me
 
 ## Uji otomatis
 
-`test/IntegrationTest.java` menjalankan 76 skenario (semua aturan bisnis, pengembalian sebagian, rollback transaksi, ekspor, CHECK constraint). Hasil terakhir: **76 lulus, 0 gagal**.
+`test/IntegrationTest.java` menjalankan 77 skenario (semua aturan bisnis, pengembalian sebagian, rollback transaksi, ekspor, CHECK constraint). Hasil terakhir: **77 lulus, 0 gagal**.

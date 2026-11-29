@@ -166,17 +166,20 @@ public class IntegrationTest {
         System.out.println("== Pengembalian & denda ==");
         PengembalianService pgs = new PengembalianService();
         Peminjaman aktifP = pgs.getPeminjamanAktif().stream().filter(x -> x.getId() == p.getId()).findFirst().orElseThrow();
-        harusGagal("Tanggal kembali sebelum tanggal pinjam", ValidasiException.class,
-                () -> pgs.proses(aktifP, LocalDate.now().minusDays(1), "", false));
+        harusGagal("Peminjaman tidak dikenal", ValidasiException.class,
+                () -> pgs.kembalikan(999999, List.of(new DetailPeminjaman(buku(2), "Baik")), ""));
+        harusGagal("ID detail buku tidak valid", ValidasiException.class,
+                () -> pgs.kembalikan(aktifP.getId(),
+                        List.of(new DetailPeminjaman(buku(4), "Baik")), ""));
 
         System.out.println("== Pengembalian sebagian ==");
         cek("Seed: PJ-SEED-011 sudah kembali 1 dari 2 buku", pgs.getPeminjamanAktif().stream()
                 .anyMatch(x -> x.getKodePinjam().equals("PJ-SEED-011") && x.getJumlahBukuAktif() == 1 && x.getJumlahBuku() == 2));
         harusGagal("Proses tanpa memilih buku", ValidasiException.class,
-                () -> pgs.proses(aktifP, List.of(), LocalDate.now(), "", false));
+                () -> pgs.kembalikan(aktifP.getId(), List.of(), ""));
         DetailPeminjaman dB2 = pgs.getDetail(p.getId()).stream()
                 .filter(d -> d.getIdBuku() == 2).findFirst().orElseThrow();
-        Pengembalian rs1 = pgs.proses(aktifP, List.of(dB2), LocalDate.now(), "Baik", false);
+        Pengembalian rs1 = pgs.kembalikan(aktifP.getId(), List.of(dB2), "Baik");
         cek("Sebagian: 1 buku dicatat, denda 0", rs1.getJumlahBuku() == 1 && rs1.getDenda() == 0);
         cek("Sebagian: stok buku 2 kembali, buku 5 belum",
                 buku(2).getStokTersedia() == stokB2 && buku(5).getStokTersedia() == stokB5 - 1);
@@ -188,8 +191,10 @@ public class IntegrationTest {
                 "SELECT COUNT(*) FROM detail_peminjaman d JOIN peminjaman p ON p.id = d.id_peminjaman "
                 + "WHERE p.id_anggota = 12 AND d.status_item = 'DIPINJAM'") == 2);
         harusGagal("Buku yang sama dikembalikan dua kali", ValidasiException.class,
-                () -> pgs.proses(masihAktif, List.of(dB2), LocalDate.now(), "", false));
-        Pengembalian r1 = pgs.proses(masihAktif, LocalDate.now(), "Baik", false);
+                () -> pgs.kembalikan(aktifP.getId(), List.of(dB2), ""));
+        DetailPeminjaman dB5 = pgs.getDetail(aktifP.getId()).stream()
+                .filter(d -> d.getIdBuku() == 5).findFirst().orElseThrow();
+        Pengembalian r1 = pgs.kembalikan(masihAktif.getId(), List.of(dB5), "Baik");
         cek("Sisa 1 buku dikembalikan: denda 0, TIDAK_ADA",
                 r1.getJumlahBuku() == 1 && r1.getDenda() == 0 && "TIDAK_ADA".equals(r1.getStatusDenda()));
         cek("Stok kembali (aturan 6)", buku(2).getStokTersedia() == stokB2 && buku(5).getStokTersedia() == stokB5);
@@ -197,21 +202,24 @@ public class IntegrationTest {
                 "SELECT COUNT(*) FROM peminjaman WHERE status = 'DIKEMBALIKAN' AND id = " + p.getId()) == 1);
         cek("Satu peminjaman tercatat di 2 baris pengembalian", angka(
                 "SELECT COUNT(*) FROM pengembalian WHERE id_peminjaman = " + p.getId()) == 2);
-        harusGagal("Proses dua kali", ValidasiException.class, () -> pgs.proses(aktifP, LocalDate.now(), "", false));
+        harusGagal("Proses dua kali", ValidasiException.class,
+                () -> pgs.kembalikan(aktifP.getId(), List.of(dB5), ""));
 
         Peminjaman telat = pgs.getPeminjamanAktif().stream()
                 .filter(x -> x.getKodePinjam().equals("PJ-SEED-007")).findFirst().orElseThrow();
         cek("Polymorphism hitungDenda() Peminjaman (estimasi 2 buku x 5 hari) = 10000",
                 telat.hitungDenda() == 10000 && telat.isTerlambat());
-        Pengembalian r2 = pgs.proses(telat, LocalDate.now(), "Baik", false);
+        List<DetailPeminjaman> detailTelat = pgs.getDetail(telat.getId()).stream()
+                .filter(DetailPeminjaman::isDipinjam).collect(java.util.stream.Collectors.toList());
+        Pengembalian r2 = pgs.kembalikan(telat.getId(), detailTelat, "Baik");
         cek("Terlambat 5 hari, 2 buku -> denda Rp 10.000 BELUM_LUNAS (aturan 3 & 4)",
                 r2.getHariTerlambat() == 5 && r2.getDenda() == 10000 && "BELUM_LUNAS".equals(r2.getStatusDenda()));
         harusGagal("Anggota 7 kini punya denda -> tidak bisa pinjam", ValidasiException.class,
                 () -> ps.simpan(anggota(7), List.of(new DetailPeminjaman(buku(10), "Baik")), 7));
         Pengembalian dendaA7 = pgs.getDendaBelumLunas().stream()
                 .filter(x -> x.getId() == r2.getId()).findFirst().orElseThrow();
-        pgs.lunasiDenda(dendaA7);
-        harusGagal("Lunasi dua kali", ValidasiException.class, () -> pgs.lunasiDenda(dendaA7));
+        pgs.lunasiDenda(dendaA7.getId());
+        harusGagal("Lunasi dua kali", ValidasiException.class, () -> pgs.lunasiDenda(dendaA7.getId()));
         Peminjaman p3 = ps.simpan(anggota(7), List.of(new DetailPeminjaman(buku(10), "Baik")), 7);
         cek("Setelah lunas, anggota 7 bisa pinjam lagi", p3.getId() > 0);
 
