@@ -4,7 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Kontrak CRUD generik untuk semua data master (Materi 06 interface + generics).
+ * Kontrak CRUD generik untuk semua data master (interface + generics).
  */
 public interface CrudDao<T> {
 

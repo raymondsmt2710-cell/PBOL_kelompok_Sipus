@@ -93,7 +93,7 @@ Item sidebar adalah `JLabel` biasa (bukan `JButton`) yang diberi `MouseAdapter`:
 - `mouseClicked` → `tampilkan(menu)`
 
 Label menu aktif disimpan di `Map<String, JLabel> itemSidebar`, lalu di `tampilkan()` diwarnai
-`SIDEBAR_AKTIF` dengan teks putih. Ini penerapan **Materi 09 (Mouse Events)**.
+`SIDEBAR_AKTIF` dengan teks putih. Ini contoh penggunaan **MouseListener (MouseAdapter)**.
 
 ### c. JMenuBar dengan menu yang dinonaktifkan sesuai role
 
@@ -105,7 +105,7 @@ private JMenuItem itemNavigasi(String teks, String menu) {
 }
 ```
 
-`user.bolehAkses(menu)` menanyakan `getMenuDiizinkan()` milik objek `Admin`/`Petugas` (**polymorphism**, Materi 06).
+`user.bolehAkses(menu)` menanyakan `getMenuDiizinkan()` milik objek `Admin`/`Petugas` (**polymorphism**).
 Menu bar berisi File (Dashboard, Logout Ctrl+L, Keluar Ctrl+Q), Master, Transaksi, Laporan, Bantuan, dan
 Tampilan (tema gelap, hanya bila jar FlatLaf tersedia).
 
@@ -141,7 +141,7 @@ public BarChartPanel(String judul) {
 public BarChartPanel(String judul, String pesanKosong, IntFunction<String> formatNilai) { ... }
 ```
 
-Ini **constructor overloading** (Materi 02) yang dipakai untuk **polymorphism** ringan lewat lambda (Materi 06):
+Ini **constructor overloading** yang dipakai untuk **polymorphism** ringan lewat lambda:
 grafik buku memakai `String::valueOf` (angka biasa), grafik denda memakai `nilai -> FormatUtil.rupiah(nilai)`
 (angka diformat Rupiah) — objeknya kelas yang sama, perilakunya berbeda.
 
@@ -198,12 +198,11 @@ private void ekspor(LaporanExporter exporter) {
 ```
 
 Satu method, dua perilaku berbeda. `LaporanExporter` adalah **interface**; `CsvExporter` dan `TxtExporter`
-adalah implementasinya (Materi 06). Menambah format baru (mis. PDF) cukup menambah satu kelas dan satu tombol.
+adalah implementasinya. Menambah format baru (mis. PDF) cukup menambah satu kelas dan satu tombol.
 
 Poin lain:
 
-- `model.setColumnIdentifiers(j.getHeader())` — header tabel berasal dari `String[]` di enum, bukan hard-code
-  (Materi 03).
+- `model.setColumnIdentifiers(j.getHeader())` — header tabel berasal dari `String[]` di enum, bukan hard-code.
 - Ekspor sebelum menekan **Tampilkan** → peringatan "Tidak ada data untuk diekspor" (skenario **E9**), dicek di
   panel dan juga di `LaporanService`.
 - Nama file default: `laporan-<jenis>-<tanggal>.csv/.txt`.

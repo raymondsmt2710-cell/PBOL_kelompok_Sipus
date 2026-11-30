@@ -147,7 +147,7 @@ public class MainFrame extends JFrame {
         return side;
     }
 
-    /** Item sidebar dengan efek hover dan klik (MouseAdapter, Materi 09). */
+    /** Item sidebar dengan efek hover dan klik memakai MouseAdapter. */
     private JLabel buatItemSidebar(String menu) {
         JLabel l = new JLabel(menu);
         l.setFont(UIStyle.FONT_BIASA);

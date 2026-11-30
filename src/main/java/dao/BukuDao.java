@@ -21,7 +21,7 @@ public class BukuDao implements CrudDao<Buku> {
         return cari("");
     }
 
-    /** Overloading (Materi 05): cari berdasarkan kata kunci saja. */
+    /** Overloading: cari berdasarkan kata kunci saja. */
     public List<Buku> cari(String keyword) throws SQLException {
         return cari(keyword, 0);
     }
