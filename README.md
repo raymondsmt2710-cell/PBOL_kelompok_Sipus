@@ -311,8 +311,8 @@ lengkap dan urutan commit ada di [`docs/pembagian-commit.md`](docs/pembagian-com
 | 5 | Cinta Pardame Sihaloho / 251402090 | Backend Developer + Frontend Developer | Pengembalian utuh; panel Peminjaman |
 | 6 | Ryan Dani Stephanus Girsang / 251402140 | Quality Assurance + Backend Developer | Backend login, user, laporan, ekspor; tes otomatis |
 
-Task board: _isi link GitHub Projects_ — daftar task yang harus dimasukkan ada di
-[`docs/task-board.md`](docs/task-board.md).
+Task board: [PBOL_kelompok_Sipus](https://github.com/raymondsmt2710-cell/PBOL_kelompok_Sipus) — daftar task yang
+harus dimasukkan ke GitHub Projects ada di [`docs/task-board.md`](docs/task-board.md).
 
 ## Pengujian
 
