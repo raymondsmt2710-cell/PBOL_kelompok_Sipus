@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import util.FormatUtil;
 
 /**
- * Abstract class induk Peminjaman dan Pengembalian (Materi 06).
+ * Abstract class induk Peminjaman dan Pengembalian.
  * Setiap turunan wajib meng-override hitungDenda() dengan caranya sendiri.
  */
 public abstract class Transaksi {

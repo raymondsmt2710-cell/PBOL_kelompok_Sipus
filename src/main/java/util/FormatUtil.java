@@ -9,7 +9,6 @@ import java.util.Locale;
 
 /**
  * Method static untuk format tanggal, rupiah, kode transaksi, dan hitung denda.
- * (Materi 01: method static, Materi 03: String.format)
  */
 public final class FormatUtil {
 
