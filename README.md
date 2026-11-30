@@ -304,12 +304,12 @@ lengkap dan urutan commit ada di [`docs/pembagian-commit.md`](docs/pembagian-com
 
 | Anggota | Nama / NIM | Role | Memegang |
 |---|---|---|---|
-| 1 | RemonPatri / _isi NIM_ | Project Manager + Frontend Developer | Jendela utama, login, dashboard, panel Laporan dan Log |
-| 2 | Pedrik valo / _isi NIM_ | Database Engineer + Backend Developer | schema, seed, koneksi; backend Buku dan Kategori |
-| 3 | Charles / _isi NIM_ | UI/UX Designer + Frontend Developer | `UIStyle`; panel Buku, Kategori, Anggota, User |
-| 4 | Alpin gitaris / _isi NIM_ | System Analyst + Backend Developer | Aturan bisnis, util, exception; backend Peminjaman dan Anggota |
-| 5 | Chef cinta / _isi NIM_ | Backend Developer + Frontend Developer | Pengembalian utuh; panel Peminjaman |
-| 6 | Dani begal / _isi NIM_ | Quality Assurance + Backend Developer | Backend login, user, laporan, ekspor; tes otomatis |
+| 1 | Raymond Ganda Pasaoran Simarmata / 251402078 | Project Manager + Frontend Developer | Jendela utama, login, dashboard, panel Laporan dan Log |
+| 2 | Ryan Fredrick Ginting / 251402075 | Database Engineer + Backend Developer | schema, seed, koneksi; backend Buku dan Kategori |
+| 3 | Charles / 251402081 | UI/UX Designer + Frontend Developer | `UIStyle`; panel Buku, Kategori, Anggota, User |
+| 4 | Alvin Benjamin Sigalingging / 251402113 | System Analyst + Backend Developer | Aturan bisnis, util, exception; backend Peminjaman dan Anggota |
+| 5 | Cinta Pardame Sihaloho / 251402090 | Backend Developer + Frontend Developer | Pengembalian utuh; panel Peminjaman |
+| 6 | Ryan Dani Stephanus Girsang / 251402140 | Quality Assurance + Backend Developer | Backend login, user, laporan, ekspor; tes otomatis |
 
 Task board: _isi link GitHub Projects_ — daftar task yang harus dimasukkan ada di
 [`docs/task-board.md`](docs/task-board.md).
